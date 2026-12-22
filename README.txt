@@ -53,3 +53,14 @@ BLB 圣诞元旦贺卡 2026（v3）— 使用说明
     ffmpeg -y -framerate 12 -i /tmp/blb_gif_frames/f_%03d.png -vf "split[s0][s1];[s0]palettegen=max_colors=96:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle" -loop 0 BLB_Christmas_Card.gif
 · 改完把所有文件拷到部署目录 /tmp/blb_deploy（index.html=新版 html），
   cd /tmp/blb_deploy && git add -A && git commit -m update && git push 即可更新网址。
+
+
+五、音乐（网页版）
+------------------
+· 网页版自带背景音乐："We Wish You a Merry Christmas"（传统公版民谣旋律，用程序合成的八音盒音色 +
+  轻铃铛，22 秒循环，80kbps 单声道 mp3 约 217KB，已 base64 内嵌进 HTML，离线可播）。
+· 播放规则：浏览器不让网页自动出声，所以第一次点击页面（点树、空格、点 Enable camera gestures、
+  点右上角 ♪ 都可以）时开始播；右上角 ♪ 圆钮可随时暂停/继续。
+· 邮件 GIF 里加不了声音（Outlook/Gmail 会直接屏蔽音频，也不安全），所以声音只在点开后的互动网页里。
+  邮件正文已经写了 "Click the card above to open the interactive version"，客户点开就能听到音乐。
+· 换音乐：替换 assets/merry_christmas.mp3（建议 ≤250KB、可循环的 20-30 秒），再 python3 build.py 即可。
